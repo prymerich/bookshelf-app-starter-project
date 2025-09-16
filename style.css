@@ -1,0 +1,599 @@
+/* style.css */
+
+/* --- Variabel Warna (Dominasi Hijau & Turunannya) --- */
+:root {
+    --primary-color: #28a745; /* Hijau Sukses Bootstrap */
+    --primary-hover: #218838; /* Hijau lebih gelap */
+    --secondary-color: #6c757d; /* Abu-abu Bootstrap */
+    --secondary-hover: #5a6268; /* Abu-abu lebih gelap */
+    --accent-color: #32cd32; /* Lime Green */
+    --accent-hover: #228b22; /* Forest Green */
+    --warning-color: #ffc107; /* Kuning Peringatan Bootstrap */
+    --warning-hover: #e0a800; /* Kuning lebih gelap */
+    --danger-color: #dc3545; /* Merah Bahaya Bootstrap */
+    --danger-hover: #c82333; /* Merah lebih gelap */
+    --light-color: #f8f9fa; /* Abu-abu Sangat Muda Bootstrap */
+    --dark-color: #343a40; /* Abu-abu Gelap Bootstrap */
+    --background-color: #e9ecef; /* Latar Belakang Cerah */
+    --card-background: #ffffff; /* Putih Bersih */
+    --text-color: #495057; /* Teks Gelap Netral */
+    --border-color: #ced4da; /* Border Cerah */
+    --footer-background: #343a40;
+    --modal-backdrop: rgba(40, 167, 69, 0.6); /* Backdrop hijau semi-transparan */
+    --form-focus-shadow: rgba(40, 167, 69, 0.3); /* Bayangan fokus hijau */
+}
+
+/* --- Reset Dasar & Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* --- Utility Classes --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    font-size: 0.95rem;
+    margin-right: 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-secondary:hover { background-color: var(--secondary-hover); }
+
+.btn-accent { background-color: var(--accent-color); color: white; }
+.btn-accent:hover { background-color: var(--accent-hover); }
+
+.btn-warning { background-color: var(--warning-color); color: var(--dark-color); }
+.btn-warning:hover { background-color: var(--warning-hover); }
+
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-danger:hover { background-color: var(--danger-hover); }
+
+.btn-large { padding: 12px 25px; font-size: 1.1rem; }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+/* --- Header --- */
+.main-header {
+    background-color: var(--primary-color); /* Hijau utama */
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.main-header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.main-header p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* --- Kontrol (Search Bar & Tombol Tambah) --- */
+.controls-section {
+    background-color: var(--card-background);
+    padding: 20px 25px; /* Lebih rapat */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Sejajar vertikal */
+    flex-wrap: wrap;
+    gap: 15px; /* Jarak antar elemen utama lebih rapat */
+    margin-bottom: 25px; /* Margin bawah lebih rapat */
+}
+
+.controls-section label {
+    margin-bottom: 8px; /* Label lebih rapat */
+    font-size: 1rem;
+}
+
+.search-container {
+    flex: 2;
+    min-width: 250px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center; /* Sejajar input & tombol */
+    gap: 8px; /* Gap lebih rapat di dalam search form */
+    flex-wrap: wrap;
+}
+
+.search-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px; /* Ukuran input lebih kecil */
+    border-radius: 8px;
+    font-size: 0.95rem; /* Font input lebih kecil */
+    border: 1px solid var(--border-color);
+}
+.search-form input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--form-focus-shadow);
+    outline: none;
+}
+
+.search-form .btn {
+    padding: 9px 15px; /* Padding tombol cari/reset lebih kecil */
+    font-size: 0.9rem; /* Font tombol cari/reset lebih kecil */
+}
+
+.add-book-container {
+    text-align: right;
+    flex-shrink: 0; /* Tombol tambah tidak mengecil */
+}
+
+.add-book-container .btn-large {
+    padding: 25px 20px; /* Ukuran tombol tambah lebih proporsional */
+    font-size: 1rem;
+}
+
+/* --- Bagian Daftar Buku (Menampilkan ke Samping) --- */
+.books-list-section.side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom sejajar */
+    gap: 25px; /* Jarak antar kolom */
+    flex-grow: 1;
+}
+
+.books-shelf {
+    background-color: var(--card-background);
+    padding: 25px; /* Padding section lebih rapat */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    min-height: 350px; /* Min-height agar konsisten */
+    overflow: hidden;
+}
+
+.books-shelf h2 {
+    color: var(--primary-color); /* Hijau */
+    margin-bottom: 15px; /* Margin bawah judul section lebih rapat */
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    font-size: 1.7rem; /* Ukuran font judul section sedikit kecil */
+    font-weight: 600;
+}
+
+.book-list-container {
+    min-height: 250px; /* Min-height daftar buku */
+    padding-top: 5px; /* Padding atas lebih rapat */
+    overflow-y: auto;
+    max-height: 450px; /* Max height daftar buku */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) var(--card-background);
+}
+/* Webkit scrollbar styling (Chrome, Safari) */
+.book-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+.book-list-container::-webkit-scrollbar-track {
+    background: var(--card-background);
+    border-radius: 10px;
+}
+.book-list-container::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 10px;
+    border: 2px solid var(--card-background);
+}
+.book-list-container::-webkit-scrollbar-thumb:hover {
+    background-color: var(--secondary-color);
+}
+
+.book-item {
+    background-color: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px; /* Padding item buku lebih rapat */
+    margin-bottom: 12px; /* Margin bawah item buku lebih rapat */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Gap antar elemen dalam item buku lebih rapat */
+    min-height: 90px;
+}
+
+.book-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.book-cover {
+    width: 60px; /* Cover lebih kecil */
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+.book-cover.placeholder {
+    background-color: var(--border-color);
+    color: var(--secondary-color);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.book-details {
+    flex-grow: 1;
+}
+
+.book-item h3 {
+    font-size: 1.1rem; /* Judul item lebih kecil */
+    color: var(--primary-color);
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.book-item p {
+    font-size: 0.85rem; /* Detail item lebih kecil */
+    margin-bottom: 2px;
+    color: #555;
+}
+
+.book-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Gap antar tombol aksi lebih rapat */
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.book-actions .btn {
+    width: 80px; /* Lebar tombol aksi lebih kecil */
+    padding: 5px 8px; /* Padding tombol aksi lebih kecil */
+    font-size: 0.75rem; /* Font tombol aksi lebih kecil */
+}
+
+/* --- Modal Styling --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-backdrop);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    margin: auto;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 550px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+    padding: 20px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.close-button {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--light-color);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-body .form-group {
+    margin-bottom: 15px; /* Margin antar form group di modal lebih rapat */
+}
+
+.modal-body label {
+    font-size: 0.95rem; /* Font label di modal lebih kecil */
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.modal-body input[type="text"],
+.modal-body input[type="number"] {
+    padding: 10px 15px; /* Padding input di modal lebih kecil */
+    font-size: 0.95rem; /* Font input di modal lebih kecil */
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.modal-body input[type="text"]:focus,
+.modal-body input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--form-focus-shadow);
+    outline: none;
+}
+
+.modal-body .checkbox-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.modal-body .checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    cursor: pointer;
+    transform: scale(1.2);
+    accent-color: var(--primary-color);
+}
+
+.modal-body .checkbox-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+#coverPreview {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#coverPreview img {
+    max-width: 90px;
+    max-height: 110px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+#coverPreview p {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    font-style: italic;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: rgba(220, 53, 69, 0.1);
+    border: 1px solid var(--danger-color);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--footer-background);
+    color: var(--light-color);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 992px) {
+    .main-header h1 {
+        font-size: 3rem;
+    }
+    .controls-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .search-container, .add-book-container {
+        width: 100%;
+        text-align: center;
+    }
+    .search-form {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    .search-form input[type="text"] {
+        width: calc(100% - 150px); /* Adjust width for buttons */
+        min-width: 200px;
+    }
+    .add-book-container .btn-large {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    /* List buku samping menjadi satu kolom */
+    .books-list-section.side-by-side {
+        grid-template-columns: 1fr; /* Tumpuk shelf */
+        gap: 20px; /* Jarak antar shelf pada layar kecil */
+    }
+    .books-shelf {
+        margin: 0 10px;
+        margin-bottom: 20px; /* Spasi antar shelf yang bertumpuk */
+    }
+    .books-shelf h2 {
+        font-size: 1.6rem;
+    }
+    .book-list-container {
+        max-height: none; /* Scroll alami pada container */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 2.5rem;
+    }
+    .controls-section {
+        padding: 15px; /* Padding controls lebih rapat */
+        gap: 10px; /* Gap antar elemen kontrol lebih rapat */
+    }
+    .search-form {
+        flex-direction: column; /* Tumpuk elemen di dalam search form */
+        align-items: center;
+        width: 100%;
+    }
+    .search-form input[type="text"] {
+        width: 100%; /* Input ambil lebar penuh */
+        margin-bottom: 10px; /* Spasi di bawah input */
+    }
+    .search-form .btn {
+        width: 100%; /* Tombol cari/reset lebar penuh */
+        margin: 5px 0; /* Spasi vertikal antar tombol */
+    }
+    .add-book-container {
+        width: 100%;
+        text-align: center;
+        margin-top: 15px; /* Spasi di atas tombol tambah */
+    }
+    .add-book-container .btn-large {
+        width: 100%;
+    }
+
+    .book-item {
+        flex-wrap: wrap; /* Item buku bisa bertumpuk */
+        justify-content: center;
+        text-align: center;
+        min-height: auto;
+    }
+    .book-cover {
+        margin-bottom: 15px;
+    }
+    .book-actions {
+        flex-direction: row; /* Tombol aksi berjajar */
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .book-actions .btn {
+        margin: 5px;
+        width: auto; /* Kembali ke lebar auto */
+    }
+    .modal-content {
+        width: 95%;
+    }
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header h1 {
+        font-size: 2rem;
+    }
+    .controls-section {
+        padding: 15px;
+    }
+    .add-book-container .btn-large {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    .books-shelf {
+        padding: 20px;
+    }
+    .books-shelf h2 {
+        font-size: 1.5rem;
+    }
+    .book-item {
+        padding: 10px;
+        gap: 10px;
+    }
+    .book-cover {
+        width: 60px;
+        height: 80px;
+    }
+    .book-item h3 {
+        font-size: 1.1rem;
+    }
+    .book-item p {
+        font-size: 0.85rem;
+    }
+    .book-actions .btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+    .modal-content {
+        width: 100%;
+        margin: 10px;
+        border-radius: 0;
+    }
+    .modal-header, .modal-body {
+        padding: 15px;
+    }
+    .modal-header h2 {
+        font-size: 1.3rem;
+    }
+    .close-button {
+        font-size: 2rem;
+    }
+}

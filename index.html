@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Impor script kamu di sini -->
+    <!-- Lampirkan `defer` jika pemanggilan dilakukan dalam <head> -->
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container">
+        <h1>Bookshelf App</h1>
+        <p>Temukan dan kelola koleksi bukumu di sini.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls-section">
+        <div class="search-container">
+          <label for="searchBookTitle">Cari Buku</label>
+          <form id="searchBook" data-testid="searchBookForm" class="search-form">
+            <input id="searchBookTitle" type="text" data-testid="searchBookFormTitleInput" placeholder="Judul atau Penulis..." />
+            <button id="searchSubmit" type="submit" data-testid="searchBookFormSubmitButton" class="btn btn-primary">Cari</button>
+            <button type="button" id="resetSearchButton" class="btn btn-secondary">Reset</button>
+          </form>
+        </div>
+        <div class="add-book-container">
+          <button id="addBookButton" class="btn btn-accent btn-large">
+            + Tambah Buku
+          </button>
+        </div>
+      </section>
+
+      <!-- Bagian Daftar Buku yang Menampilkan ke Samping -->
+      <section class="books-list-section side-by-side">
+        <div class="books-shelf">
+          <h2>Belum Dibaca</h2>
+          <div id="incompleteBookList" data-testid="incompleteBookList" class="book-list-container">
+            <!-- Daftar buku yang belum selesai dibaca akan dimuat di sini -->
+          </div>
+        </div>
+
+        <div class="books-shelf">
+          <h2>Sudah Dibaca</h2>
+          <div id="completeBookList" data-testid="completeBookList" class="book-list-container">
+            <!-- Daftar buku yang sudah selesai dibaca akan dimuat di sini -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- --- Modal Pop-up untuk Tambah/Edit Buku --- -->
+    <div id="addEditBookModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Tambah Buku Baru</h2>
+          <button id="closeModalButton" class="close-button" aria-label="Tutup Modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="bookForm" data-testid="bookForm">
+            <div class="form-group">
+              <label for="bookFormTitle">Judul Buku</label>
+              <input id="bookFormTitle" type="text" required data-testid="bookFormTitleInput" placeholder="Masukkan judul buku" />
+            </div>
+            <div class="form-group">
+              <label for="bookFormAuthor">Penulis</label>
+              <input id="bookFormAuthor" type="text" required data-testid="bookFormAuthorInput" placeholder="Masukkan nama penulis" />
+            </div>
+            <div class="form-group">
+              <label for="bookFormYear">Tahun Terbit</label>
+              <input id="bookFormYear" type="number" required data-testid="bookFormYearInput" placeholder="Contoh: 2023" />
+            </div>
+            <div class="form-group checkbox-group">
+              <input id="bookFormIsComplete" type="checkbox" data-testid="bookFormIsCompleteCheckbox" />
+              <label for="bookFormIsComplete" class="checkbox-label">Sudah Selesai Dibaca</label>
+            </div>
+            <div class="form-group">
+              <label for="bookFormCover">Sampul Buku (Opsional)</label>
+              <input id="bookFormCover" type="file" accept="image/*" data-testid="bookFormCoverInput" />
+              <div id="coverPreview"></div>
+            </div>
+            <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton" class="btn btn-primary btn-large">
+              Tambahkan Buku ke Rak
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="main-footer">
+      <div class="container">
+        <p>&copy; Dibuat oleh Richad Krishna. 2025</p>
+      </div>
+    </footer>
+  </body>
+</html>
